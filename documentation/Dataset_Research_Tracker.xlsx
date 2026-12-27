@@ -1,0 +1,7 @@
+Dataset	Purpose	Download	Verification	Decision
+ShanghaiTech	Density	Complete	Complete	Primary
+NWPU-Crowd	Density	Partial	Annotations verified, images missing	Deferred
+UMN	Behaviour	Complete	Complete	Selected
+GBA Stampedes	Stampede behaviour	Pending	Research details identified	Access pending
+CrowdHuman	Person detection	Pending	Not verified	Optional
+GSMADC	Stampede validation	Not investigated	Not verified	Pending

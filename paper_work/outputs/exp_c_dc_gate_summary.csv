@@ -1,0 +1,5 @@
+dc_min_moving_pct,gated_intervals,total_intervals,gated_fraction
+0.1,13,127,0.1024
+0.25,28,127,0.2205
+0.5,48,127,0.378
+1.0,70,127,0.5512

@@ -1,0 +1,226 @@
+{
+  "experiment_a": {
+    "Approach A (LOSO)": {
+      "auc": {
+        "roc_auc": 0.941,
+        "pr_auc": 0.7818
+      },
+      "at_0.50": {
+        "tp": 71,
+        "fp": 94,
+        "fn": 4,
+        "tn": 264,
+        "accuracy": 0.7737,
+        "precision": 0.4303,
+        "recall": 0.9467,
+        "f1_pos": 0.5917,
+        "macro_f1": 0.7176,
+        "fpr": 0.2626,
+        "model_protocol": "Approach A (LOSO)",
+        "threshold": 0.5
+      },
+      "best_macro_f1": {
+        "tp": 55,
+        "fp": 22,
+        "fn": 20,
+        "tn": 336,
+        "accuracy": 0.903,
+        "precision": 0.7143,
+        "recall": 0.7333,
+        "f1_pos": 0.7237,
+        "macro_f1": 0.8324,
+        "fpr": 0.0615,
+        "model_protocol": "Approach A (LOSO)",
+        "threshold": 0.9
+      }
+    },
+    "Approach A (LOVO)": {
+      "auc": {
+        "roc_auc": 0.7732,
+        "pr_auc": 0.4324
+      },
+      "at_0.50": {
+        "tp": 75,
+        "fp": 274,
+        "fn": 0,
+        "tn": 84,
+        "accuracy": 0.3672,
+        "precision": 0.2149,
+        "recall": 1.0,
+        "f1_pos": 0.3538,
+        "macro_f1": 0.3669,
+        "fpr": 0.7654,
+        "model_protocol": "Approach A (LOVO)",
+        "threshold": 0.5
+      },
+      "best_macro_f1": {
+        "tp": 65,
+        "fp": 218,
+        "fn": 10,
+        "tn": 140,
+        "accuracy": 0.4734,
+        "precision": 0.2297,
+        "recall": 0.8667,
+        "f1_pos": 0.3631,
+        "macro_f1": 0.4572,
+        "fpr": 0.6089,
+        "model_protocol": "Approach A (LOVO)",
+        "threshold": 0.9
+      }
+    },
+    "Approach B (LOSO)": {
+      "auc": {
+        "roc_auc": 0.9653,
+        "pr_auc": 0.8555
+      },
+      "at_0.50": {
+        "tp": 70,
+        "fp": 40,
+        "fn": 5,
+        "tn": 318,
+        "accuracy": 0.8961,
+        "precision": 0.6364,
+        "recall": 0.9333,
+        "f1_pos": 0.7568,
+        "macro_f1": 0.8453,
+        "fpr": 0.1117,
+        "model_protocol": "Approach B (LOSO)",
+        "threshold": 0.5
+      },
+      "best_macro_f1": {
+        "tp": 63,
+        "fp": 27,
+        "fn": 12,
+        "tn": 331,
+        "accuracy": 0.9099,
+        "precision": 0.7,
+        "recall": 0.84,
+        "f1_pos": 0.7636,
+        "macro_f1": 0.854,
+        "fpr": 0.0754,
+        "model_protocol": "Approach B (LOSO)",
+        "threshold": 0.9
+      }
+    },
+    "Approach B (LOVO)": {
+      "auc": {
+        "roc_auc": 0.8466,
+        "pr_auc": 0.602
+      },
+      "at_0.50": {
+        "tp": 75,
+        "fp": 294,
+        "fn": 0,
+        "tn": 64,
+        "accuracy": 0.321,
+        "precision": 0.2033,
+        "recall": 1.0,
+        "f1_pos": 0.3378,
+        "macro_f1": 0.3206,
+        "fpr": 0.8212,
+        "model_protocol": "Approach B (LOVO)",
+        "threshold": 0.5
+      },
+      "best_macro_f1": {
+        "tp": 75,
+        "fp": 259,
+        "fn": 0,
+        "tn": 99,
+        "accuracy": 0.4018,
+        "precision": 0.2246,
+        "recall": 1.0,
+        "f1_pos": 0.3667,
+        "macro_f1": 0.4,
+        "fpr": 0.7235,
+        "model_protocol": "Approach B (LOVO)",
+        "threshold": 0.9
+      }
+    }
+  },
+  "experiment_b": {
+    "baseline_z3_r2_p3": {
+      "tp": 27.0,
+      "fp": 5.0,
+      "fn": 48.0,
+      "tn": 430.0,
+      "accuracy": 0.8961,
+      "precision": 0.8438,
+      "recall": 0.36,
+      "f1_pos": 0.5047,
+      "macro_f1": 0.7233,
+      "fpr": 0.0115,
+      "persistence": 3.0,
+      "zscore_thresh": 3.0,
+      "ratio_thresh": 2.0
+    },
+    "best_macro_f1": {
+      "tp": 35.0,
+      "fp": 6.0,
+      "fn": 40.0,
+      "tn": 429.0,
+      "accuracy": 0.9098,
+      "precision": 0.8537,
+      "recall": 0.4667,
+      "f1_pos": 0.6034,
+      "macro_f1": 0.7763,
+      "fpr": 0.0138,
+      "persistence": 3.0,
+      "zscore_thresh": 1.5,
+      "ratio_thresh": 1.5
+    }
+  },
+  "experiment_e": {
+    "Normal": {
+      "n": 10,
+      "density_median": 0.4038,
+      "density_iqr": [
+        0.1537,
+        0.5291
+      ],
+      "speed_median": 0.9185,
+      "speed_iqr": [
+        0.8786,
+        1.6229
+      ]
+    },
+    "Moderate": {
+      "n": 52,
+      "density_median": 1.0121,
+      "density_iqr": [
+        0.9088,
+        1.4597
+      ],
+      "speed_median": 1.0654,
+      "speed_iqr": [
+        0.9937,
+        1.1084
+      ]
+    },
+    "Dense": {
+      "n": 10,
+      "density_median": 3.0097,
+      "density_iqr": [
+        2.2612,
+        4.3347
+      ],
+      "speed_median": 0.2735,
+      "speed_iqr": [
+        0.2443,
+        0.831
+      ]
+    },
+    "Risky": {
+      "n": 12,
+      "density_median": 5.254,
+      "density_iqr": [
+        4.68,
+        5.5205
+      ],
+      "speed_median": 0.2411,
+      "speed_iqr": [
+        0.2239,
+        0.273
+      ]
+    }
+  }
+}

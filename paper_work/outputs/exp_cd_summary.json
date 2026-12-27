@@ -1,0 +1,206 @@
+{
+  "experiment_c": {
+    "total_rows": 762,
+    "dc_gate_at_tau_1": [
+      {
+        "dc_min_moving_pct": 0.1,
+        "gated_intervals": 13,
+        "total_intervals": 127,
+        "gated_fraction": 0.1024
+      },
+      {
+        "dc_min_moving_pct": 0.25,
+        "gated_intervals": 28,
+        "total_intervals": 127,
+        "gated_fraction": 0.2205
+      },
+      {
+        "dc_min_moving_pct": 0.5,
+        "gated_intervals": 48,
+        "total_intervals": 127,
+        "gated_fraction": 0.378
+      },
+      {
+        "dc_min_moving_pct": 1.0,
+        "gated_intervals": 70,
+        "total_intervals": 127,
+        "gated_fraction": 0.5512
+      }
+    ],
+    "by_view_and_tau": [
+      {
+        "camera_view": "Hallway",
+        "motion_threshold": 0.5,
+        "moving_pixel_percentage": 4.07,
+        "directional_consistency": 0.5975
+      },
+      {
+        "camera_view": "Hallway",
+        "motion_threshold": 0.75,
+        "moving_pixel_percentage": 2.1777,
+        "directional_consistency": 0.7248
+      },
+      {
+        "camera_view": "Hallway",
+        "motion_threshold": 1.0,
+        "moving_pixel_percentage": 1.2854,
+        "directional_consistency": 0.7322
+      },
+      {
+        "camera_view": "Hallway",
+        "motion_threshold": 1.25,
+        "moving_pixel_percentage": 0.8393,
+        "directional_consistency": 0.6229
+      },
+      {
+        "camera_view": "Hallway",
+        "motion_threshold": 1.5,
+        "moving_pixel_percentage": 0.5886,
+        "directional_consistency": 0.4842
+      },
+      {
+        "camera_view": "Hallway",
+        "motion_threshold": 2.0,
+        "moving_pixel_percentage": 0.3003,
+        "directional_consistency": 0.2911
+      },
+      {
+        "camera_view": "Lawn",
+        "motion_threshold": 0.5,
+        "moving_pixel_percentage": 6.4409,
+        "directional_consistency": 0.3847
+      },
+      {
+        "camera_view": "Lawn",
+        "motion_threshold": 0.75,
+        "moving_pixel_percentage": 3.5041,
+        "directional_consistency": 0.5033
+      },
+      {
+        "camera_view": "Lawn",
+        "motion_threshold": 1.0,
+        "moving_pixel_percentage": 2.4669,
+        "directional_consistency": 0.6372
+      },
+      {
+        "camera_view": "Lawn",
+        "motion_threshold": 1.25,
+        "moving_pixel_percentage": 1.9803,
+        "directional_consistency": 0.6787
+      },
+      {
+        "camera_view": "Lawn",
+        "motion_threshold": 1.5,
+        "moving_pixel_percentage": 1.6503,
+        "directional_consistency": 0.5683
+      },
+      {
+        "camera_view": "Lawn",
+        "motion_threshold": 2.0,
+        "moving_pixel_percentage": 1.1723,
+        "directional_consistency": 0.284
+      },
+      {
+        "camera_view": "Plaza",
+        "motion_threshold": 0.5,
+        "moving_pixel_percentage": 16.1404,
+        "directional_consistency": 0.3166
+      },
+      {
+        "camera_view": "Plaza",
+        "motion_threshold": 0.75,
+        "moving_pixel_percentage": 8.0046,
+        "directional_consistency": 0.4023
+      },
+      {
+        "camera_view": "Plaza",
+        "motion_threshold": 1.0,
+        "moving_pixel_percentage": 4.4454,
+        "directional_consistency": 0.5091
+      },
+      {
+        "camera_view": "Plaza",
+        "motion_threshold": 1.25,
+        "moving_pixel_percentage": 2.9542,
+        "directional_consistency": 0.6055
+      },
+      {
+        "camera_view": "Plaza",
+        "motion_threshold": 1.5,
+        "moving_pixel_percentage": 2.2444,
+        "directional_consistency": 0.6907
+      },
+      {
+        "camera_view": "Plaza",
+        "motion_threshold": 2.0,
+        "moving_pixel_percentage": 1.4746,
+        "directional_consistency": 0.6741
+      }
+    ]
+  },
+  "experiment_d": [
+    {
+      "conf_threshold": 0.15,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 9.9975,
+      "mae": 4.1509,
+      "rmse": 4.4459,
+      "mean_signed_error": 4.1484
+    },
+    {
+      "conf_threshold": 0.2,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 8.2013,
+      "mae": 2.3623,
+      "rmse": 2.7477,
+      "mean_signed_error": 2.3522
+    },
+    {
+      "conf_threshold": 0.25,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 7.2164,
+      "mae": 1.3874,
+      "rmse": 1.7948,
+      "mean_signed_error": 1.3673
+    },
+    {
+      "conf_threshold": 0.3,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 6.6403,
+      "mae": 0.8541,
+      "rmse": 1.2322,
+      "mean_signed_error": 0.7912
+    },
+    {
+      "conf_threshold": 0.35,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 6.2956,
+      "mae": 0.5623,
+      "rmse": 0.8965,
+      "mean_signed_error": 0.4465
+    },
+    {
+      "conf_threshold": 0.4,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 6.0881,
+      "mae": 0.4075,
+      "rmse": 0.7022,
+      "mean_signed_error": 0.239
+    },
+    {
+      "conf_threshold": 0.5,
+      "frames": 795,
+      "mean_gt_count": 5.8491,
+      "mean_pred_count": 5.9509,
+      "mae": 0.3107,
+      "rmse": 0.5881,
+      "mean_signed_error": 0.1019
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+# GenEvac-Sentinel
+## Module A: Crowd Risk Detection
+**Project:** GenEvac-Sentinel  
+**Module:** Module A: Crowd Risk Detection  
+**Academic Year:** 2026–2027  
+**Semester:** 5th Semester BE  
+**Module Status:** Phase 1: Project Setup and Dataset Research
+
+---
+
+# 1. Module Overview
+
+## 1.1 Introduction
+
+Module A, Crowd Risk Detection, is responsible for monitoring crowd conditions and identifying potentially dangerous crowd situations using computer vision and artificial intelligence.
+
+The module aims to analyse video footage to detect people, estimate crowd density, understand crowd movement patterns and identify abnormal crowd behaviour.
+
+The system will generate zone-level crowd risk assessments that can be integrated with Module B, the evacuation simulation module, to support informed evacuation decisions.
+
+## 1.2 Objectives
+
+1. Detect people in video streams using object detection models.
+2. Estimate crowd density and occupancy levels.
+3. Analyse crowd movement using optical flow.
+4. Identify abnormal and potentially dangerous crowd behaviour.
+5. Classify crowd conditions into four risk levels: Normal, Moderate, Dense and Risky.
+6. Implement temporal analysis to identify persistent or increasing risk.
+7. Provide zone-level risk information to Module B.
+
+## 1.3 Proposed Risk Levels
+
+| Risk Level | Description |
+|---|---|
+| Normal | Crowd movement and density are within acceptable limits. |
+| Moderate | Crowd density or movement indicates an increasing level of concern. |
+| Dense | High crowd concentration or congestion is observed. |
+| Risky | Multiple indicators suggest potentially dangerous crowd conditions. |
+
+Note: Final thresholds and classification rules will be established during model development and experimentation.
+
+---
+
+# 2. System Requirements and Environment
+
+## 2.1 Development Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Programming Language | Python 3.11.7 |
+| Deep Learning Framework | PyTorch 2.15.0+cpu |
+| Object Detection Framework | Ultralytics 8.4.191 |
+| Computer Vision Library | OpenCV |
+| Development Environment | Python Virtual Environment |
+| Hardware | AMD Ryzen 7 7445HS |
+| GPU Acceleration | CPU-based execution currently |
+
+## 2.2 Initial Technology Stack
+
+- Python
+- OpenCV
+- PyTorch
+- YOLOv8
+- ByteTrack
+- NumPy
+- SciPy
+- Matplotlib
+
+Additional libraries and tools may be introduced during implementation.
+
+---
+
+# 3. Dataset Research
+
+A multi-dataset approach is proposed because different datasets provide different types of information and annotations.
+
+Each dataset will be used for the specific task it supports rather than combining unrelated annotations into a single training dataset.
+
+## 3.1 Person Detection: YOLOv8
+
+A pretrained YOLOv8n model was selected as the initial baseline for person detection.
+
+The model detects people in images and video frames and provides bounding boxes and confidence scores.
+
+CrowdHuman was also investigated as a potential dataset for fine-tuning the person detection model. However, the official download links encountered access issues. Fine-tuning has therefore been deferred.
+
+## 3.2 Crowd Density: ShanghaiTech
+
+**Dataset:** ShanghaiTech Crowd Counting Dataset
+
+**Purpose:** Crowd counting and density estimation.
+
+The dataset contains two parts:
+
+- Part A: Images containing relatively dense crowds.
+- Part B: Images primarily containing street scenes and comparatively moderate crowd densities.
+
+The dataset provides images and corresponding MATLAB ground-truth annotations containing head-point information.
+
+**Verification results:**
+
+| Split | Images | Annotations |
+|---|---:|---:|
+| Part A Training | 300 | 300 |
+| Part A Testing | 182 | 182 |
+| Part B Training | 400 | 400 |
+| Part B Testing | 316 | 316 |
+| **Total** | **1,198** | **1,198** |
+
+All 1,198 images and corresponding annotation files were verified successfully.
+
+**Status:** Downloaded, extracted and verified.
+
+## 3.3 Crowd Density: NWPU-Crowd
+
+**Dataset:** NWPU-Crowd
+
+**Purpose:** Additional crowd-counting research and generalization evaluation.
+
+The dataset documentation reports:
+
+- 5,109 images.
+- Approximately 2.13 million annotated people.
+- Training, validation and testing splits.
+- Point and bounding-box annotations.
+
+The annotation archives were downloaded and extracted successfully.
+
+However, the downloaded archive did not contain the actual image files.
+
+An alternative GitHub-hosted MEGA mirror was investigated. It contained five image archives with a combined size of approximately 18 GB. MEGA required its desktop application because the archives exceeded its browser download limit.
+
+**Decision:** Image download deferred. ShanghaiTech will be used as the primary density dataset initially.
+
+## 3.4 Crowd Behaviour: UMN
+
+**Dataset:** UMN Crowd Activity Dataset
+
+**Purpose:** Normal and abnormal crowd movement analysis.
+
+The downloaded file is:
+
+`Crowd-Activity-All.avi`
+
+Verified video properties:
+
+| Property | Value |
+|---|---|
+| Resolution | 320 × 240 |
+| Frame Rate | 30 FPS |
+| Total Frames | 7,739 |
+| Duration | Approximately 257.97 seconds |
+| Format | AVI |
+
+The video contains multiple crowd activity scenarios, including normal walking and rapid movement.
+
+The dataset is suitable for studying crowd movement patterns and distinguishing normal from abnormal movement.
+
+**Limitation:** It does not provide four-level crowd-risk labels and does not represent real-world stampede incidents.
+
+**Status:** Downloaded and verified.
+
+## 3.5 Stampede Behaviour: GBA Stampedes
+
+**Dataset:** GBA Stampedes
+
+**Purpose:** Investigating stampede-related behaviour and validating abnormal crowd movement detection.
+
+According to the research publication investigated, the dataset contains:
+
+| Property | Reported Value |
+|---|---|
+| Number of Videos | 12 |
+| Total Frames | 9,300 |
+| Resolution | 1920 × 1080 |
+| Frame Rate | 60 FPS |
+| Crowd Size | Approximately 15–30 people |
+| Environment | Indoor |
+| Annotation | XML and text files |
+
+The dataset contains controlled stampede scenarios and annotations identifying the beginning and end of stampede activity.
+
+**Access status:** Public download access has not yet been established. The research publication indicates that the dataset is available on request. Further investigation of the original dataset authors and access procedure is required.
+
+**Decision:** Dataset identified; access pending.
+
+**Limitation:** The scenarios are controlled recreations and should not be treated as recordings of actual disasters.
+
+## 3.6 Other Dataset Investigations
+
+### CrowdHuman
+
+Investigated as a potential person-detection fine-tuning dataset. Download access issues remain unresolved.
+
+### UCSD Anomaly Detection Dataset
+
+Excluded from the project dataset selection because general anomaly labels do not necessarily represent dangerous crowd behaviour or stampede conditions.
+
+### Kaggle Stampede Detection Dataset
+
+Investigated as a supplementary source. It has limitations concerning data provenance, image representation and label verification. It will not be treated as a primary validation dataset.
+
+### GSMADC Dataset
+
+**Dataset:** GEINTRA-Santander Multiple Actions Dataset in Cruises (GSMADC)
+
+**Purpose:** Crowd activity recognition and evaluation of abnormal crowd movement.
+
+The research publication describes GSMADC as a dataset recorded in a ferry environment. It contains 37 video sequences with an average duration of approximately 40 seconds per sequence. The videos have a resolution of 1080 × 980 pixels and a frame rate of 30 FPS.
+
+The dataset includes RGB and infrared recordings, with XML and text annotations describing human and crowd activities.
+
+**Potential application:** Evaluating crowd behaviour recognition and testing model generalization across different environments.
+
+**Limitation:** The dataset contains relatively small groups, with up to six people, making it unsuitable as the primary dataset for dense-crowd analysis.
+
+---
+
+# 4. Preliminary Experiments
+
+Initial feasibility experiments were conducted to verify that the selected computer vision tools work in the development environment.
+
+These experiments are preliminary tests conducted during Phase 1 and do not indicate completion of the formal implementation phases.
+
+## 4.1 YOLOv8 Person Detection
+
+A pretrained YOLOv8n model was tested on an image and a sample crowd video.
+
+The model successfully detected people and generated bounding boxes with confidence scores.
+
+Video experiment:
+
+- Input resolution: 1920 × 1080.
+- Frame rate: 25 FPS.
+- Total frames: 341.
+- Duration: Approximately 13.64 seconds.
+- Maximum detections in a frame: 42.
+- Average detections per frame: 31.60.
+
+The annotated video was generated successfully.
+
+### JSON-Based Detection Output
+
+The person-detection script was extended to export detection results in JSON format.
+
+For each detected person, the output records:
+- Sequential detection index.
+- Detection confidence score.
+- Bounding-box coordinates in XYXY format.
+
+The JSON output also records the input image filename and total number of detected people.
+
+**Experimental result:** The pretrained YOLOv8n model detected four people in the test image, with confidence scores ranging from 0.2611 to 0.8657.
+
+**Outcome:** JSON export was successfully implemented and verified against the terminal detection results. The structured output can be reused by subsequent crowd-analysis modules.
+
+## 4.2 ByteTrack Object Tracking
+
+ByteTrack was tested with YOLOv8 to track detected people across video frames.
+
+Results:
+
+- Total frames processed: 341.
+- Maximum tracked people in a frame: 41.
+- Unique tracking IDs generated: 123.
+
+The annotated output video successfully displayed tracking IDs.
+
+Note: Unique tracking IDs do not necessarily represent the actual number of unique individuals because tracking IDs may change due to occlusion or missed detections.
+
+## 4.3 Preliminary Observations
+
+- YOLOv8 successfully detects people in the sample video.
+- Some people were missed in a few frames.
+- ByteTrack successfully assigns and maintains tracking IDs across multiple frames.
+- Further testing and model calibration will be required for crowded and partially occluded scenes.
+
+---
+
+# 5. Proposed Technical Methodology
+
+The proposed processing pipeline consists of the following stages:
+
+1. Video input and frame extraction.
+2. Person detection using YOLOv8.
+3. Crowd counting and density estimation.
+4. Motion analysis using optical flow.
+5. Temporal crowd-behaviour analysis.
+6. Multi-signal crowd-risk assessment.
+7. Zone-level risk classification.
+8. Temporal persistence and early-warning mechanism.
+9. Integration with Module B.
+
+The final risk assessment will consider multiple indicators rather than relying solely on the number of people in a frame.
+
+---
+
+# 6. Development Progress
+
+The project follows a 12-phase development plan.
+
+| Phase | Description | Status |
+|---|---|---|
+| 1 | Project Setup and Dataset Research | In Progress |
+| 2 | Person Detection using YOLOv8 | Not Started |
+| 3 | Crowd-Density Estimation | Not Started |
+| 4 | Optical-Flow-Based Motion Analysis | Not Started |
+| 5 | Temporal Crowd-Behaviour Analysis | Not Started |
+| 6 | Four-Level Risk Definition and Annotation | Not Started |
+| 7 | Multi-Signal Risk Assessment Model | Not Started |
+| 8 | Zone Segmentation and Spatial Mapping | Not Started |
+| 9 | Temporal Persistence and Early Warning | Not Started |
+| 10 | Integration with Module B | Not Started |
+| 11 | Evaluation and Experimentation | Not Started |
+| 12 | Final Implementation and Documentation | Not Started |
+
+---
+
+# 7. Challenges and Decisions
+
+| Challenge | Decision |
+|---|---|
+| CrowdHuman download links unavailable | Use pretrained YOLOv8n initially. |
+| NWPU-Crowd image download requires a desktop application | Defer and use ShanghaiTech initially. |
+| UMN lacks four-level risk labels | Use for normal-versus-abnormal movement analysis. |
+| GBA Stampedes public download link unavailable | Investigate author-requested access. |
+| UCSD anomaly labels do not directly represent dangerous crowd behaviour | Exclude from selected datasets. |
+| Kaggle dataset has uncertain provenance and representation | Retain only as a possible supplementary source. |
+
+---
+
+# 8. References
+
+Add the official dataset pages, research papers and source repositories used during the project.
+
+1. ShanghaiTech Crowd Counting Dataset.
+2. NWPU-Crowd Dataset and Official Sample Code Repository: https://github.com/gjy3035/NWPU-Crowd-Sample-Code
+3. UMN Crowd Activity Dataset: https://mha.cs.umn.edu/Movies/Crowd-Activity-All.avi
+4. GBA Stampedes research publication: Stampede detector based on deep learning models using dense optical flow.
+5. Ultralytics YOLO Documentation: https://docs.ultralytics.com/
+
+Additional references will be included as the project progresses.
+
+---
+
+**Document Update Policy:** This document will be updated throughout the development process with implementation details, experimental results, dataset verification, challenges, decisions and evaluation findings.
